@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Josh College Diary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="custom-nav">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand" href="../index.html">
+                <span class="brand-text">josh.</span>
+            </a>
+            <ul class="nav align-items-center fs-6">
+                <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="../about/about.html">About Me</a></li>
+                <li class="nav-item"><a class="nav-link" href="../diary/diary.html">Diary</a></li>
+                <li class="nav-item"><a class="nav-link" href="../gallery/gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contact Content -->
+    <div class="main-content container">
+        <div class="row align-items-center">
+            <!-- Contact Info -->
+            <div class="col-lg-5 mb-5 mb-lg-0">
+                <div class="contact-info reveal-text">
+                    <h1 class="display-4 fw-bold mb-3">Get in Touch</h1>
+                    <p class="lead contact-desc">
+                        Have questions, collaboration ideas, or just want to say hi? I’d love to hear from you.
+                    </p>
+                    <div class="info-item mt-4">
+                        <span class="info-icon">✉️</span>
+                        <span>josh.college@email.com</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">📱</span>
+                        <span>+63 912 345 6789</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">📍</span>
+                        <span>Manila, Philippines</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-lg-7 reveal-text delay-2">
+                <div class="form-card">
+                    <form id="contactForm" novalidate>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Your Name</label>
+                            <input type="text" class="form-control" id="name" placeholder="Josh" required>
+                            <div class="invalid-feedback">Please tell me your name.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" placeholder="josh@example.com" required>
+                            <div class="invalid-feedback">A valid email is required.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject</label>
+                            <input type="text" class="form-control" id="subject" placeholder="Collaboration, question, etc." required>
+                            <div class="invalid-feedback">What’s this about?</div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" rows="5" placeholder="Write your message here..." required></textarea>
+                            <div class="invalid-feedback">Don’t forget your message!</div>
+                        </div>
+                        <button type="submit" class="btn btn-caramel rounded-pill px-5 py-2" id="submitBtn">
+                            Send Message
+                            <span class="arrow">→</span>
+                        </button>
+                    </form>
+                    <!-- Success message (hidden by default) -->
+                    <div class="success-message" id="successMessage">
+                        <span class="success-icon">✓</span> Message sent successfully! I’ll get back to you soon.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle background accent -->
+    <div class="bg-shape"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Josh College Diary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="custom-nav">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand" href="../index.html">
+                <span class="brand-text">josh.</span>
+            </a>
+            <ul class="nav align-items-center fs-6">
+                <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="../about/about.html">About Me</a></li>
+                <li class="nav-item"><a class="nav-link" href="../diary/diary.html">Diary</a></li>
+                <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="../contact/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Gallery Content -->
+    <div class="main-content container">
+        <div class="gallery-header text-center mb-5">
+            <h1 class="display-4 fw-bold reveal-text">Gallery</h1>
+            <p class="lead gallery-subtitle reveal-text delay-1">Snapshots of my college life.</p>
+        </div>
+
+        <!-- Responsive image grid -->
+        <div class="gallery-grid">
+            <!-- Images – click to open lightbox -->
+            <div class="gallery-item reveal-item" data-src="gallery-1.jpg">
+                <img src="gallery1.jpg" alt="College moment" loading="lazy">
+            </div>
+            <div class="gallery-item reveal-item delay-1" data-src="gallery-2.jpg">
+                <img src="gallery2.jpg" alt="College moment" loading="lazy">
+            </div>
+            <div class="gallery-item reveal-item delay-2" data-src="gallery-3.jpg">
+                <img src="gallery3.jpg" alt="College moment" loading="lazy">
+            </div>
+            <div class="gallery-item reveal-item" data-src="gallery-4.jpg">
+                <img src="gallery4.jpg" alt="College moment" loading="lazy">
+            </div>
+            <div class="gallery-item reveal-item delay-1" data-src="gallery-5.jpg">
+                <img src="gallery5.jpg" alt="College moment" loading="lazy">
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <img src="" alt="Enlarged view" class="lightbox-image" id="lightboxImage">
+    </div>
+
+    <!-- Subtle background accent -->
+    <div class="bg-shape"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diary | Josh College Diary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="diary.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="custom-nav">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand" href="../index.html">
+                <span class="brand-text">josh.</span>
+            </a>
+            <ul class="nav align-items-center fs-6">
+                <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="../about/about.html">About Me</a></li>
+                <li class="nav-item"><a class="nav-link active" href="diary.html">Diary</a></li>
+                <li class="nav-item"><a class="nav-link" href="../gallery/gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="../contact/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Diary Content -->
+    <div class="main-content container">
+        <div class="diary-header text-center mb-5">
+            <h1 class="display-4 fw-bold reveal-text">My College Diary</h1>
+            <p class="lead diary-subtitle reveal-text delay-1">Big moments, captured in big frames.</p>
+        </div>
+
+        <div class="diary-list">
+            <!-- Entry 1 -->
+            <div class="diary-card reveal-entry" data-entry-id="1">
+                <div class="row g-0">
+                    <div class="col-lg-5">
+                        <img src="diary-1.jpg" alt="First week of semester" class="diary-img">
+                    </div>
+                    <div class="col-lg-7 diary-text-side">
+                        <div class="diary-date">April 24, 2026</div>
+                        <h3 class="diary-title">Memorable Week of the 2nd Semester</h3>
+                        <p class="diary-excerpt">
+                            <em> The day when our hard works for the Exhibit finally pays off.</em>. 
+                            <em>Congratulations for everyone</em>
+                        </p>
+                        <button class="btn btn-caramel rounded-pill mt-3 read-entry-btn">Read →</button>
+                    </div>
+                </div>
+                <!-- Hidden full content -->
+                <div class="entry-full-content" style="display: none;">
+                    <p>The new semester kicked off with a mix of excitement and nerves. New programming subjects like Data Structures, Web Development, and Computer Networks filled my schedule. I’ve set up a strict routine: early morning coffee, classes, gym, then study sessions. The highlight was my first hardware teardown workshop where I disassembled an old laptop — it was messy but I learned a ton. Campus feels alive again, and I’m determined to make this semester count.</p>
+                    <p>I also joined a coding club and signed up for a hackathon next month. My goal is to build my portfolio and start collaborating on open-source projects. The first week reminded me why I chose this path.</p>
+                </div>
+            </div>
+
+            <!-- Entry 2 -->
+            <div class="diary-card reveal-entry delay-2" data-entry-id="2">
+                <div class="row g-0">
+                    <div class="col-lg-5">
+                        <img src="diary-2.jpg" alt="Repairing My Old Laptop" class="diary-img">
+                    </div>
+                    <div class="col-lg-7 diary-text-side">
+                        <div class="diary-date">March 22, 2026</div>
+                        <h3 class="diary-title">Repairing My Old Laptop</h3>
+                        <p class="diary-excerpt">
+                            The goal was to bring back to life my old Laptop because it was stock for years of not using. I felt absolute joy when i finally make it work. 
+                        </p>
+                        <button class="btn btn-caramel rounded-pill mt-3 read-entry-btn">Read →</button>
+                    </div>
+                </div>
+                <div class="entry-full-content" style="display: none;">
+                    <p>After weeks of researching parts, I finally ordered everything: an AMD Ryzen 5, RTX 3060, 16GB RAM, and a sleek minimalist case. The building process was nerve‑wracking — especially applying thermal paste — but the moment I pressed the power button and heard the POST beep, I grinned like a kid. It booted on the first try!</p>
+                    <p>I spent the rest of the night installing drivers, setting up my development environment, and testing performance with some light gaming. This PC isn’t just a machine; it’s a symbol of self‑sufficiency and hands‑on learning. Best investment ever.</p>
+                </div>
+            </div>
+
+            <!-- Entry 3 -->
+            <div class="diary-card reveal-entry delay-4" data-entry-id="3">
+                <div class="row g-0">
+                    <div class="col-lg-5">
+                        <img src="diary-3.jpg" alt="Exhibit" class="diary-img">
+                    </div>
+                    <div class="col-lg-7 diary-text-side">
+                        <div class="diary-date">April 24, 2026</div>
+                        <h3 class="diary-title">Exhibit</h3>
+                        <p class="diary-excerpt">
+                            It was an unforgettable memory, specially for my Team to build and innovate such a good quality of system called breaksmart.
+                            We reach our goal to lessen the budget cost but still making it good and quality satisfying.
+                        </p>
+                        <button class="btn btn-caramel rounded-pill mt-3 read-entry-btn">Entry →</button>
+                    </div>
+                </div>
+                <div class="entry-full-content" style="display: none;">
+                    <p>Our college team was the underdog, but that only fired us up. We trained for two weeks — early morning drills, defensive plays, and endless shooting practice. The tournament itself was a rollercoaster: a close win, a heartbreaking loss, and a final match that came down to the last seconds. Though we didn’t take the trophy, the bond we formed was unbeatable.</p>
+                    <p>I learned the value of discipline, communication, and staying cool under pressure — lessons that apply just as much to code as they do to sport. After the game we all went out for pizza and laughed until midnight. Moments like these make college unforgettable.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Entry Modal -->
+    <div class="modal-overlay" id="diaryModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <button class="modal-close" id="closeModal">&times;</button>
+                <div class="modal-body">
+                    <img src="" alt="Entry image" class="modal-image" id="modalImage">
+                    <div class="modal-date" id="modalDate"></div>
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <div class="modal-full-text" id="modalText"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle background accent -->
+    <div class="bg-shape"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="diary.js"></script>
+</body>
+</html>

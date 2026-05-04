@@ -1,0 +1,245 @@
+/* =============================================
+   CONTACT PAGE – Form & Info
+   ============================================= */
+:root {
+    --soft-white: #fffaf5;
+    --coffee-brown: #4a3829;
+    --dark-bean: #3a2c1e;
+    --caramel: #c49a6c;
+    --caramel-hover: #d4a878;
+    --border-subtle: rgba(0, 0, 0, 0.06);
+    --shadow-soft: 0 15px 35px rgba(0, 0, 0, 0.04);
+    --transition-smooth: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--soft-white);
+    color: var(--coffee-brown);
+    font-family: var(--font-body);
+    overflow-y: scroll;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+}
+
+/* Background shape */
+.bg-shape {
+    position: fixed;
+    top: 15%;
+    left: -8%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(196, 154, 108, 0.05) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ---------- Navigation ---------- */
+.custom-nav {
+    background-color: var(--coffee-brown);
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.brand-text {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fffaf5;
+    letter-spacing: -0.5px;
+    transition: color 0.25s;
+    text-decoration: none;
+}
+.brand-text:hover {
+    color: var(--caramel);
+}
+
+.nav-link {
+    color: rgba(255, 250, 245, 0.8) !important;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.3s ease;
+    position: relative;
+    padding: 0.4rem 1rem;
+    text-decoration: none;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0.75rem;
+    right: 0.75rem;
+    height: 2px;
+    background-color: var(--caramel);
+    transform: scaleX(0);
+    transition: transform 0.3s var(--transition-smooth);
+    transform-origin: right;
+}
+.nav-link:hover,
+.nav-link.active {
+    color: #fffaf5 !important;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* ---------- Main Content ---------- */
+.main-content {
+    padding: 80px 0 100px;
+    position: relative;
+    z-index: 5;
+}
+
+h1 {
+    font-family: var(--font-heading);
+    color: var(--coffee-brown);
+}
+
+.contact-desc {
+    color: var(--dark-bean);
+    opacity: 0.85;
+    font-size: 1.1rem;
+    max-width: 400px;
+}
+
+/* Info items */
+.info-item {
+    font-size: 1rem;
+    color: var(--dark-bean);
+    opacity: 0.9;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-icon {
+    font-size: 1.3rem;
+    display: inline-block;
+    width: 30px;
+    text-align: center;
+}
+
+/* Form Card */
+.form-card {
+    background-color: #ffffff;
+    border-radius: 28px;
+    padding: 45px 40px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-subtle);
+}
+
+/* Override Bootstrap form styles for minimal look */
+.form-label {
+    font-weight: 500;
+    color: var(--dark-bean);
+    margin-bottom: 0.35rem;
+}
+
+.form-control {
+    border: 1px solid #e5dfd7;
+    border-radius: 14px;
+    padding: 0.75rem 1.2rem;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #fdfaf6;
+}
+
+.form-control:focus {
+    border-color: var(--caramel);
+    box-shadow: 0 0 0 3px rgba(196, 154, 108, 0.15);
+    outline: none;
+    background-color: #ffffff;
+}
+
+.form-control.is-invalid {
+    border-color: #d48b8b;
+}
+
+.invalid-feedback {
+    font-size: 0.85rem;
+    color: #d48b8b;
+}
+
+/* Button */
+.btn-caramel {
+    background-color: var(--caramel);
+    border: none;
+    color: #fffaf5;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.3s var(--transition-smooth);
+    box-shadow: 0 10px 25px rgba(196, 154, 108, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-caramel:hover {
+    background-color: var(--caramel-hover);
+    box-shadow: 0 14px 32px rgba(196, 154, 108, 0.45);
+    transform: translateY(-2px);
+    color: #fffaf5;
+}
+
+/* Success message */
+.success-message {
+    background-color: #f0ebe4;
+    border: 1px solid var(--caramel);
+    border-radius: 14px;
+    padding: 1.2rem 1.5rem;
+    margin-top: 1.5rem;
+    color: var(--coffee-brown);
+    font-weight: 500;
+    display: none;
+    align-items: center;
+    gap: 12px;
+    font-size: 1rem;
+}
+
+.success-icon {
+    font-size: 1.4rem;
+    color: var(--caramel);
+}
+
+/* Reveal animations */
+.reveal-text {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(3px);
+    transition: opacity 0.8s var(--transition-smooth), transform 0.8s var(--transition-smooth), filter 0.5s ease;
+}
+
+.reveal-text.show {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+.delay-2 { transition-delay: 0.25s; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .form-card {
+        padding: 30px 25px;
+    }
+    .contact-info h1 {
+        font-size: 2.2rem;
+    }
+}

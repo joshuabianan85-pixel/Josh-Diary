@@ -1,0 +1,343 @@
+/* =============================================
+   DIARY PAGE – Big Cards with Modal
+   ============================================= */
+:root {
+    --soft-white: #fffaf5;
+    --coffee-brown: #4a3829;
+    --dark-bean: #3a2c1e;
+    --caramel: #c49a6c;
+    --caramel-hover: #d4a878;
+    --border-subtle: rgba(0, 0, 0, 0.06);
+    --shadow-soft: 0 15px 35px rgba(0, 0, 0, 0.04);
+    --transition-smooth: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--soft-white);
+    color: var(--coffee-brown);
+    font-family: var(--font-body);
+    overflow-y: scroll;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+}
+
+/* Background shape */
+.bg-shape {
+    position: fixed;
+    top: -10%;
+    right: -5%;
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, rgba(196, 154, 108, 0.05) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ---------- Navigation ---------- */
+.custom-nav {
+    background-color: var(--coffee-brown);
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.brand-text {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fffaf5;
+    letter-spacing: -0.5px;
+    transition: color 0.25s;
+    text-decoration: none;
+}
+.brand-text:hover {
+    color: var(--caramel);
+}
+
+.nav-link {
+    color: rgba(255, 250, 245, 0.8) !important;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.3s ease;
+    position: relative;
+    padding: 0.4rem 1rem;
+    text-decoration: none;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0.75rem;
+    right: 0.75rem;
+    height: 2px;
+    background-color: var(--caramel);
+    transform: scaleX(0);
+    transition: transform 0.3s var(--transition-smooth);
+    transform-origin: right;
+}
+.nav-link:hover,
+.nav-link.active {
+    color: #fffaf5 !important;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* ---------- Main Content ---------- */
+.main-content {
+    padding: 80px 0 100px;
+    position: relative;
+    z-index: 5;
+}
+
+.diary-header h1 {
+    font-family: var(--font-heading);
+    color: var(--coffee-brown);
+}
+
+.diary-subtitle {
+    color: var(--dark-bean);
+    opacity: 0.75;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Diary list & cards */
+.diary-list {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.diary-card {
+    background-color: #ffffff;
+    border-radius: 28px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-subtle);
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.diary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.08);
+}
+
+.diary-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-height: 280px;
+    display: block;
+}
+
+.diary-text-side {
+    padding: 35px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.diary-date {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--caramel);
+    margin-bottom: 0.5rem;
+}
+
+.diary-title {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--coffee-brown);
+    margin-bottom: 1rem;
+}
+
+.diary-excerpt {
+    color: var(--dark-bean);
+    opacity: 0.85;
+    font-size: 1rem;
+    line-height: 1.7;
+    flex-grow: 1;
+}
+
+/* Button */
+.btn-caramel {
+    background-color: var(--caramel);
+    border: none;
+    color: #fffaf5;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.3s var(--transition-smooth);
+    box-shadow: 0 8px 20px rgba(196, 154, 108, 0.25);
+    align-self: flex-start;
+}
+.btn-caramel:hover {
+    background-color: var(--caramel-hover);
+    box-shadow: 0 12px 28px rgba(196, 154, 108, 0.4);
+    transform: translateY(-2px);
+    color: #fffaf5;
+}
+
+/* ========== MODAL STYLES ========== */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-dialog {
+    background-color: #ffffff;
+    border-radius: 24px;
+    max-width: 700px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s var(--transition-smooth);
+}
+
+.modal-overlay.active .modal-dialog {
+    transform: translateY(0);
+}
+
+.modal-content {
+    position: relative;
+    padding: 0;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px; right: 20px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--coffee-brown);
+    cursor: pointer;
+    z-index: 10;
+    transition: color 0.2s;
+}
+.modal-close:hover {
+    color: var(--caramel);
+}
+
+.modal-image {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 24px 24px 0 0;
+}
+
+.modal-body {
+    padding: 35px 40px;
+}
+
+.modal-date {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--caramel);
+    margin-bottom: 0.25rem;
+}
+
+.modal-title {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--coffee-brown);
+    margin-bottom: 1.2rem;
+}
+
+.modal-full-text p {
+    color: var(--dark-bean);
+    opacity: 0.9;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+/* Reveal animations */
+.reveal-text,
+.reveal-entry {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(3px);
+    transition: opacity 0.7s var(--transition-smooth), transform 0.7s var(--transition-smooth), filter 0.5s ease;
+}
+
+.reveal-text.show,
+.reveal-entry.show {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+.delay-1 { transition-delay: 0.15s; }
+.delay-2 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.45s; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 992px) {
+    .diary-text-side {
+        padding: 30px 25px;
+    }
+    .diary-title {
+        font-size: 1.5rem;
+    }
+    .diary-img {
+        min-height: 220px;
+    }
+    .modal-body {
+        padding: 25px 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .diary-card .row {
+        flex-direction: column;
+    }
+    .diary-img {
+        min-height: 200px;
+    }
+    .diary-text-side {
+        padding: 25px 20px;
+    }
+    .custom-nav .nav {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}

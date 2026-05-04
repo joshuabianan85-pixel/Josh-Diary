@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Josh College Diary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+    <!-- Navigation – matching homepage -->
+    <nav class="custom-nav">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand" href="../index.html">
+                <span class="brand-text">josh.</span>
+            </a>
+            <ul class="nav align-items-center fs-6">
+                <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="about.html">About Me</a></li>
+                <li class="nav-item"><a class="nav-link" href="../diary/diary.html">Diary</a></li>
+                <li class="nav-item"><a class="nav-link" href="../gallery/gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="../contact/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="about-card reveal-card">
+                    <div class="row align-items-center">
+                        <!-- Profile Photo (blended into white) -->
+                        <div class="col-md-5 text-center mb-4 mb-md-0">
+                            <div class="profile-image-wrapper">
+                                <img src="contact-img.jpg" alt="Josh Profile" class="profile-img" />
+                                <div class="profile-blob"></div>
+                            </div>
+                        </div>
+                        <!-- Details -->
+                        <div class="col-md-7">
+                            <h2 class="display-5 fw-bold mb-3">About Me</h2>
+                            <p class="lead-text">
+                                Hi, I'm <span class="fw-bold name-highlight">Josh</span> — an IT student documenting my journey through code and creativity.
+                            </p>
+                            <p class="body-text">
+                                Building my career for the future
+                            </p>
+
+                            <!-- Hobbies -->
+                            <div class="hobbies-section mt-4">
+                                <h3 class="hobbies-title">Hobbies & Interests</h3>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <div class="hobby-badge">
+                                        <span class="hobby-icon">💻</span>
+                                        <span>Hardware & PC Building</span>
+                                    </div>
+                                    <div class="hobby-badge">
+                                        <span class="hobby-icon">🏀</span>
+                                        <span>Basketball</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a href="../contact/contact.html" class="btn btn-caramel rounded-pill px-4 py-2 mt-4">
+                                Get in Touch
+                                <span class="arrow">→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle background shape -->
+    <div class="bg-shape"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="about.js"></script>
+</body>
+</html>

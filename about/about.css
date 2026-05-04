@@ -1,0 +1,265 @@
+/* =============================================
+   ABOUT PAGE – White & Coffee Brown Theme
+   ============================================= */
+:root {
+    --soft-white: #fffaf5;
+    --coffee-brown: #4a3829;
+    --dark-bean: #3a2c1e;
+    --caramel: #c49a6c;
+    --caramel-hover: #d4a878;
+    --border-subtle: rgba(0, 0, 0, 0.05);
+    --shadow-soft: 0 20px 40px rgba(0, 0, 0, 0.04);
+    --transition-smooth: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--soft-white);
+    color: var(--coffee-brown);
+    font-family: var(--font-body);
+    overflow-y: scroll;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+}
+
+/* Background shape */
+.bg-shape {
+    position: fixed;
+    bottom: -20%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(196, 154, 108, 0.05) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ---------- Navigation ---------- */
+.custom-nav {
+    background-color: var(--coffee-brown);
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.brand-text {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fffaf5;
+    letter-spacing: -0.5px;
+    transition: color 0.25s;
+    text-decoration: none;
+}
+.brand-text:hover {
+    color: var(--caramel);
+}
+
+.nav-link {
+    color: rgba(255, 250, 245, 0.8) !important;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.3s ease;
+    position: relative;
+    padding: 0.4rem 1rem;
+    text-decoration: none;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0.75rem;
+    right: 0.75rem;
+    height: 2px;
+    background-color: var(--caramel);
+    transform: scaleX(0);
+    transition: transform 0.3s var(--transition-smooth);
+    transform-origin: right;
+}
+.nav-link:hover,
+.nav-link.active {
+    color: #fffaf5 !important;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* ---------- Main Content ---------- */
+.main-content {
+    padding: 100px 0;
+    min-height: 85vh;
+    position: relative;
+    z-index: 5;
+}
+
+/* Card */
+.about-card {
+    background-color: #ffffff;
+    border-radius: 28px;
+    padding: 50px 45px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    position: relative;
+    z-index: 5;
+}
+
+/* Profile image – blended into white */
+.profile-image-wrapper {
+    position: relative;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.profile-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    -webkit-mask-image: radial-gradient(circle at center, black 70%, transparent 95%);
+    mask-image: radial-gradient(circle at center, black 70%, transparent 95%);
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.06));
+    transition: filter 0.4s ease;
+}
+
+.profile-blob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 30%, rgba(196, 154, 108, 0.2), transparent 70%);
+    border-radius: 50%;
+    filter: blur(20px);
+    z-index: -1;
+}
+
+/* Typography */
+h2 {
+    font-family: var(--font-heading);
+    color: var(--coffee-brown);
+}
+
+.lead-text {
+    font-size: 1.25rem;
+    color: var(--dark-bean);
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.body-text {
+    font-size: 1rem;
+    color: var(--coffee-brown);
+    opacity: 0.8;
+    line-height: 1.7;
+    margin-top: 1rem;
+}
+
+/* Hobbies */
+.hobbies-section {
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    padding-top: 1.5rem;
+}
+
+.hobbies-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--coffee-brown);
+    opacity: 0.6;
+    margin-bottom: 1rem;
+}
+
+.hobby-badge {
+    background-color: #f9f5f0;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: 40px;
+    padding: 0.5rem 1.4rem;
+    font-weight: 500;
+    color: var(--dark-bean);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.hobby-badge:hover {
+    background-color: #ffffff;
+    border-color: var(--caramel);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+}
+
+.hobby-icon {
+    font-size: 1.2rem;
+}
+
+/* Button */
+.btn-caramel {
+    background-color: var(--caramel);
+    border: none;
+    color: #fffaf5;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.3s var(--transition-smooth);
+    box-shadow: 0 10px 25px rgba(196, 154, 108, 0.35);
+}
+.btn-caramel .arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+    margin-left: 6px;
+}
+.btn-caramel:hover {
+    background-color: var(--caramel-hover);
+    box-shadow: 0 14px 32px rgba(196, 154, 108, 0.45);
+    transform: translateY(-2px);
+    color: #fffaf5;
+}
+.btn-caramel:hover .arrow {
+    transform: translateX(4px);
+}
+
+/* Reveal animation */
+.reveal-card {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(2px);
+    transition: opacity 0.8s var(--transition-smooth), transform 0.8s var(--transition-smooth), filter 0.6s ease;
+}
+.reveal-card.show {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .about-card {
+        padding: 35px 25px;
+    }
+    .profile-img {
+        width: 150px;
+        height: 150px;
+    }
+    .custom-nav .nav {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
